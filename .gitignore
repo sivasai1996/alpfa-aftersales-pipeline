@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+logs/
+data/dev/output/
+data/prod/output/
+data/dev/incoming/*
+data/prod/incoming/*
+!data/dev/incoming/.gitkeep
+!data/prod/incoming/.gitkeep

@@ -1,0 +1,9 @@
+environment: prod
+load_date: "2026-12-27"
+incoming_path: data/prod/incoming
+output_path: data/prod/output
+database_path: data/prod/output/alpfa_prod.db
+airflow_port: 8081
+databricks_bronze_schema: alpfa_prod_bronze
+databricks_silver_schema: alpfa_prod_silver
+databricks_gold_schema: alpfa_prod_gold

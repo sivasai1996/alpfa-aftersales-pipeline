@@ -1,0 +1,9 @@
+environment: dev
+load_date: "2026-12-27"
+incoming_path: data/dev/incoming
+output_path: data/dev/output
+database_path: data/dev/output/alpfa_dev.db
+airflow_port: 8080
+databricks_bronze_schema: alpfa_dev_bronze
+databricks_silver_schema: alpfa_dev_silver
+databricks_gold_schema: alpfa_dev_gold
