@@ -10,3 +10,5 @@ data/dev/incoming/*
 data/prod/incoming/*
 !data/dev/incoming/.gitkeep
 !data/prod/incoming/.gitkeep
+.env.dev
+.env.prod

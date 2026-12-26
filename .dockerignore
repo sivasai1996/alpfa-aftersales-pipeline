@@ -1,0 +1,7 @@
+.git
+.venv
+__pycache__
+data/dev/output
+data/prod/output
+*.db
+logs

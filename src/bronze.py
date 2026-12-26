@@ -48,7 +48,8 @@ def run_bronze(environment="dev"):
         target_dir.mkdir(parents=True, exist_ok=True)
         target_path = target_dir / entity_config["file_name"]
 
-        shutil.copy2(source_path, target_path)
+        #shutil.copy2(source_path, target_path)
+        shutil.copyfile(source_path, target_path)
         row_count = count_rows(source_path, entity_config)
 
         audit_rows.append({

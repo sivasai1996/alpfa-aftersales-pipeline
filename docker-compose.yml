@@ -1,0 +1,24 @@
+services:
+  airflow:
+    build: .
+    image: alpfa-airflow:local
+    container_name: ${COMPOSE_PROJECT_NAME}-airflow
+    command: airflow standalone
+    environment:
+      ALPFA_ENV: ${ALPFA_ENV}
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      PYTHONPATH: /opt/airflow/project
+    ports:
+      - "${AIRFLOW_PORT}:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/project/src
+      - ./sql:/opt/airflow/project/sql
+      - ./config:/opt/airflow/project/config
+      - ./data:/opt/airflow/project/data
+      - airflow_home:/opt/airflow
+    restart: unless-stopped
+
+volumes:
+  airflow_home:
