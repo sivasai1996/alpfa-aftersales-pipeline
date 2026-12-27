@@ -7,6 +7,7 @@ import shutil
 
 from src.config import load_config
 from src.entities import ENTITIES
+from src.logger import get_logger
 
 
 def count_rows(path, entity_config):
@@ -28,6 +29,8 @@ def file_hash(path):
 
 
 def run_bronze(environment="dev"):
+    logger = get_logger("bronze", environment)
+    logger.info("Bronze ingestion started")
     config = load_config(environment)
     project_root = Path(config["project_root"])
     load_date = config["load_date"]

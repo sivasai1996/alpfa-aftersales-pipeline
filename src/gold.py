@@ -4,6 +4,7 @@ from pathlib import Path
 import sqlite3
 
 from src.config import load_config
+from src.logger import get_logger
 
 
 def export_table(connection, table_name, output_path):
@@ -21,6 +22,8 @@ def export_table(connection, table_name, output_path):
 
 
 def run_gold(environment="dev"):
+    logger = get_logger("gold", environment)
+    logger.info("Gold build started")
     config = load_config(environment)
     project_root = Path(config["project_root"])
     database_path = project_root / config["database_path"]

@@ -7,6 +7,7 @@ import sqlite3
 
 from src.config import load_config
 from src.entities import ENTITIES
+from src.logger import get_logger
 
 
 def read_rows(path, entity_config):
@@ -91,6 +92,8 @@ def load_table(connection, table_name, rows, load_date):
 
 
 def run_silver(environment="dev"):
+    logger = get_logger("silver", environment)
+    logger.info("Silver validation started")
     config = load_config(environment)
     project_root = Path(config["project_root"])
     load_date = config["load_date"]
