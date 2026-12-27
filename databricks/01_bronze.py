@@ -1,6 +1,7 @@
 from pyspark.sql import functions as F
 
-env = "dev"
+dbutils.widgets.text("env", "dev")
+env = dbutils.widgets.get("env")
 load_date = "2026-12-27"
 catalog = f"alpfa_{env}"
 landing_path = f"/Volumes/{catalog}/bronze/landing"
