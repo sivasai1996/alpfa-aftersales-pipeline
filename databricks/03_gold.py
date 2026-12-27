@@ -1,4 +1,5 @@
-env = "dev"
+dbutils.widgets.text("env", "dev")
+env = dbutils.widgets.get("env")
 load_date = "2026-12-27"
 catalog = f"alpfa_{env}"
 
