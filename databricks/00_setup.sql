@@ -1,0 +1,15 @@
+CREATE CATALOG IF NOT EXISTS alpfa_dev;
+CREATE CATALOG IF NOT EXISTS alpfa_prod;
+
+CREATE SCHEMA IF NOT EXISTS alpfa_dev.bronze;
+CREATE SCHEMA IF NOT EXISTS alpfa_dev.silver;
+CREATE SCHEMA IF NOT EXISTS alpfa_dev.gold;
+
+CREATE SCHEMA IF NOT EXISTS alpfa_prod.bronze;
+CREATE SCHEMA IF NOT EXISTS alpfa_prod.silver;
+CREATE SCHEMA IF NOT EXISTS alpfa_prod.gold;
+
+CREATE VOLUME IF NOT EXISTS alpfa_dev.bronze.landing;
+CREATE VOLUME IF NOT EXISTS alpfa_prod.bronze.landing;
+
+SHOW CATALOGS;
